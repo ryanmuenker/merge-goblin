@@ -2,7 +2,7 @@
 # providers.sh — the provider registry. The engine talks only to this file, so
 # adding a new AI CLI means dropping one adapter into lib/providers/.
 
-GOBLIN_PROVIDERS="claude codex cursor"
+GOBLIN_PROVIDERS="claude codex cursor antigravity"
 
 providers_load() {
   local p
@@ -130,7 +130,7 @@ providers_report() {
   local cur; cur="$(cfg_get '.provider' 'claude')"
   providers_probe_all | jq -r --arg cur "$cur" '.[] |
     (if .name == $cur then "▸ " else "  " end) +
-    (.name | . + (" " * (8 - length))) +
+    (.name | . + (" " * (12 - length))) +
     (if .available then (if .authed then "ready  " else "no auth" end) else "missing" end) +
     "  " + ((.authMode // "") | .[0:14] | . + (" " * (16 - length))) +
     (if .costKnown then "cost: yes" else "cost: n/a" end) +

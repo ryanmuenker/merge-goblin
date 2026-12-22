@@ -18,7 +18,7 @@ refute_provider() {
   want="$(cfg_get '.refute.provider' '')"
   case "$want" in
     ""|"$primary") printf '%s' "$primary"; return 0 ;;
-    claude|codex|cursor) printf '%s' "$want"; return 0 ;;
+    claude|codex|cursor|antigravity) printf '%s' "$want"; return 0 ;;
     auto)
       other="$(providers_probe_all 2>/dev/null | jq -r --arg p "$primary" \
         '[.[] | select(.name != $p and .available and .authed)] | .[0].name // empty' 2>/dev/null)"

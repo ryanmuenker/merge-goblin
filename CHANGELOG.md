@@ -19,6 +19,10 @@ tell them apart; this version makes the upgrade visible.
 - **Conductor detection** no longer depends on the `~/.goblin/server` marker alone: a
   task that names the conductor section, or a hostname listed in the new
   `rounds.conductorHosts`, also makes a box conduct.
+- **Antigravity reviews.** `--provider antigravity` reviews with Google's `agy` CLI
+  (Gemini models, `gemini-4-neon-xhigh` unless `providers.antigravity.model` says
+  otherwise). It reads the checkout and nothing else of yours, cannot write, and has no
+  network. The menu bar app does not list it yet.
 - **Device checks.** `goblin device-checks <pr>` lists a PR's open findings and the
   rounds comment's device checks as JSON, and the new `goblin-device-checks` skill runs
   them on a simulator with the skill named in `rounds.deviceChecks.skill`. The rounds

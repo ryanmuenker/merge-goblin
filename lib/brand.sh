@@ -42,6 +42,7 @@ provider_display() {
     claude) printf 'Claude' ;;
     codex)  printf 'Codex' ;;
     cursor) printf 'Cursor' ;;
+    antigravity) printf 'Antigravity' ;;
     "")     printf 'the AI' ;;
     *)      printf '%s' "$1" ;;
   esac

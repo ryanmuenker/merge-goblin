@@ -38,6 +38,7 @@ round_family() {
   case "$p" in
     claude) echo claude ;;
     codex)  echo gpt ;;
+    antigravity) echo gemini ;;
     cursor)
       case "$m" in
         *gpt*|*o3*|*o4*|*codex*) echo gpt ;;

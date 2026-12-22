@@ -244,7 +244,7 @@ engine_repo_provider() {
   model="$(cfg_repo_field "$slug" model '')"
   case "$want" in
     "") return 0 ;;
-    claude|codex|cursor) ;;
+    claude|codex|cursor|antigravity) ;;
     *) log "  $slug: unknown provider '$(trunc "$want" 20)' in its repo settings — using $def"; return 0 ;;
   esac
   if [ "$want" != "$def" ]; then

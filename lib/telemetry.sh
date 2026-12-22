@@ -88,7 +88,7 @@ telemetry_review() {
   telemetry_on || return 0
   local st="$1" provider="$2" model="$3" effort="$4" reason="$5" ms="${6:-0}"
   case "$st" in posted|previewed|failed) ;; *) return 0 ;; esac
-  case "$provider" in claude|codex|cursor) ;; *) return 0 ;; esac
+  case "$provider" in claude|codex|cursor|antigravity) ;; *) return 0 ;; esac
   # Only an error KIND may leave: a lowercase word, never free text.
   printf '%s' "$reason" | grep -qE '^[a-z_]{1,24}$' || reason=""
   [ "$st" = failed ] || reason=""

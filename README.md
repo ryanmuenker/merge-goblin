@@ -419,6 +419,24 @@ profiles), the review falls back to `--sandbox read-only` and the log says reads
 
 </details>
 
+### What antigravity can read
+
+`--provider antigravity` reviews with Google's `agy` CLI (`agy login` once; the model is
+`providers.antigravity.model`, `gemini-4-neon-xhigh` by default). It starts in an empty
+directory with Antigravity's terminal sandbox on, the checkout allowed for reading, and
+file writes, web access and MCP tools denied.
+
+**Verified** with agy 1.6.2: commands the model ran could search and list the checkout.
+They were refused a file under `$HOME`, `~/.ssh`, a write into the checkout, a write under
+`$HOME`, and `curl` to a public host. The checkout's `AGENTS.md` was not loaded as
+instructions (it is when the checkout is added as a workspace, so it never is).
+
+**Not confined:** Antigravity's sandbox keeps the system temp directories readable and
+writable, and the `agy` process itself reads its own login and talks to Google.
+
+If the model asks for something that needs a permission, `agy` ends the run with no
+answer. The Goblin reports that review as failed and posts nothing.
+
 ## How it works
 
 ```

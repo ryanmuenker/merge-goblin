@@ -171,7 +171,7 @@ cmd_review() {
 
   case "$focus" in full|security|summary) ;; *) ref_fail "$json" bad_option "--focus must be full, security or summary."; return 2 ;; esac
   if [ -n "$provider" ]; then
-    case "$provider" in claude|codex|cursor) ;; *) ref_fail "$json" bad_option "unknown provider \"$provider\"."; return 2 ;; esac
+    case "$provider" in claude|codex|cursor|antigravity) ;; *) ref_fail "$json" bad_option "unknown provider \"$provider\"."; return 2 ;; esac
   fi
   if [ -n "$model" ]; then
     printf '%s' "$model" | grep -qE '^[A-Za-z0-9._:-]{1,64}$' || { ref_fail "$json" bad_option "that is not a model name."; return 2; }

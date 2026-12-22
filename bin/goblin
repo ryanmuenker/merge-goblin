@@ -93,7 +93,7 @@ $GOBLIN_EMOJI $GOBLIN_NAME v$GOBLIN_VERSION — $GOBLIN_TAGLINE
   goblin snooze 1h|tomorrow|<secs>|clear
   goblin budget [show|off|<usd>]      daily spend cap
   goblin repos [list|add SLUG|rm SLUG|enable SLUG|disable SLUG]
-  goblin repo provider SLUG <claude|codex|cursor|default> [MODEL]
+  goblin repo provider SLUG <claude|codex|cursor|antigravity|default> [MODEL]
                                       who reviews this one repo
   goblin stats [--json] [--days N] [--by severity|repo]
                                       what became of posted findings

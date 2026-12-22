@@ -290,7 +290,7 @@ test_adapters_are_loaded_in_the_callers_shell() {
   . "$ROOT/lib/providers.sh"
   providers_load
   local p
-  for p in claude codex cursor; do
+  for p in claude codex cursor antigravity; do
     command -v "provider_${p}_review" >/dev/null 2>&1 || { echo "provider_${p}_review not defined"; return 1; }
     command -v "provider_${p}_probe"  >/dev/null 2>&1 || { echo "provider_${p}_probe not defined"; return 1; }
   done
@@ -2310,6 +2310,12 @@ t "round: findings are never capped"        test_round_never_caps_findings
 t "round: the round cap is enforced"        test_round_cap_is_enforced
 t "round: reviews only the expected head"   test_round_reviews_only_the_expected_head
 t "round: reports what it saw and cost"     test_round_reports_what_it_saw_and_what_it_cost
+
+. "$ROOT/tests/antigravity_test.sh"
+t "antigravity: confined to the checkout"   test_antigravity_reviews_confined_to_the_checkout
+t "antigravity: an ended run is a failure"  test_antigravity_an_ended_run_is_a_failure_not_a_clean_review
+t "antigravity: reads a real checkout only" test_antigravity_allows_reading_a_real_checkout_only
+t "antigravity: signed out is not ready"    test_antigravity_signed_out_is_not_ready
 
 . "$ROOT/tests/devicechecks_test.sh"
 t "device-checks: lists what still needs a device" test_device_checks_lists_what_still_needs_a_device

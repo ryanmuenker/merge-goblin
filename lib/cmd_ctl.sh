@@ -89,7 +89,7 @@ cmd_ctl() {
           # goblin repo provider <slug> <claude|codex|cursor|default> [model]
           local rs="${1:-}" rp="${2:-}" rmodel="${3:-}" rc
           if [ -z "$rs" ] || [ -z "$rp" ]; then
-            echo "usage: $GOBLIN_SLUG repo provider <owner/name> <claude|codex|cursor|default> [model]" >&2; return 2
+            echo "usage: $GOBLIN_SLUG repo provider <owner/name> <claude|codex|cursor|antigravity|default> [model]" >&2; return 2
           fi
           cfg_repo_set_provider "$rs" "$rp" "$rmodel"; rc=$?
           case "$rc" in
@@ -97,7 +97,7 @@ cmd_ctl() {
                case "$rp" in default) echo "$rs follows the global provider again" ;;
                  *) echo "$rs is reviewed with $rp${rmodel:+/$rmodel}" ;; esac ;;
             1) echo "$rs is not a watched repo (add it first: $GOBLIN_SLUG repos add $rs)" >&2; return 1 ;;
-            *) echo "refused: provider must be claude, codex, cursor or default; model letters, digits and . _ : - only" >&2; return 2 ;;
+            *) echo "refused: provider must be claude, codex, cursor, antigravity or default; model letters, digits and . _ : - only" >&2; return 2 ;;
           esac ;;
         *) echo "usage: $GOBLIN_SLUG repos [list|search|add SLUG|rm SLUG|enable SLUG|disable SLUG|provider SLUG PROVIDER [MODEL]]" >&2; return 2 ;;
       esac ;;

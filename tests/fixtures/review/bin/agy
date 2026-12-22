@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+case "${1:-}" in
+  --version) echo "0.0.0-fake"; exit 0 ;;
+  login) [ -n "${AGY_FAKE_SIGNED_OUT:-}" ] && exit 1; exit 0 ;;
+  models) printf 'gemini-4-neon-xhigh\tGemini Neon (XHigh)\n'; exit 0 ;;
+esac
+[ -n "${AGY_FAKE_ARGS_OUT:-}" ] && printf '%s\n' "$@" > "$AGY_FAKE_ARGS_OUT"
+if [ -n "${AGY_FAKE_STDIN_OUT:-}" ]; then cat > "$AGY_FAKE_STDIN_OUT"; else cat >/dev/null; fi
+echo '{"event":"init","conversation_id":"c1","init":{"cwd":"/x","tools":[],"permission_mode":"request-review"}}'
+if [ -n "${AGY_FAKE_DENIED:-}" ]; then
+  echo 'jetski: no output produced — a tool required the "read_file" permission that headless mode cannot prompt for, so it was auto-denied.' >&2
+  echo '{"event":"result","result":{"conversation_id":"c1","status":"SUCCESS","response":"","num_turns":1,"usage":{"input_tokens":3,"output_tokens":0}}}'
+  exit 0
+fi
+cat <<'JSON'
+{"event":"step_update","step_update":{"conversation_id":"c1","step_index":0,"state":"DONE","step_type":"user_input"}}
+{"event":"result","result":{"conversation_id":"c1","status":"SUCCESS","response":"{}","num_turns":1,"usage":{"input_tokens":7,"output_tokens":5},"structured_output":{"schema_version":1,"summary":"Adds a widget.","suggested_verdict":"comment","findings":[{"severity":"risk","title":"Unchecked input","body":"The new line trusts its input.","path":"src/a.js","line":3,"side":"RIGHT"}],"intent_note":null}}}
+JSON
+exit 0

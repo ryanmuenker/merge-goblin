@@ -268,7 +268,7 @@ ui_state_write() {
     | def hm: strflocaltime("%H:%M");
       def day: strflocaltime("%Y-%m-%d");
       def when: if (. | day) == ($checkedAt | day) then "at \(hm)" else "tomorrow at \(hm)" end;
-      def pname: {"claude":"Claude","codex":"Codex","cursor":"Cursor"}[.] // (if . == "" then "the AI" else . end);
+      def pname: {"claude":"Claude","codex":"Codex","cursor":"Cursor","antigravity":"Antigravity"}[.] // (if . == "" then "the AI" else . end);
       # the same words as failure_words in lib/brand.sh
       def words(p): if . == "quota" then "\(p | pname) hit its usage limit"
         elif . == "auth" or . == "provider_auth" then "\(p | pname) is signed out"

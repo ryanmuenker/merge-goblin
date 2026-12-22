@@ -72,11 +72,13 @@ found=""
 command -v claude       >/dev/null 2>&1 && { ok "claude";       found="$found claude"; }
 command -v codex        >/dev/null 2>&1 && { ok "codex";        found="$found codex"; }
 command -v cursor-agent >/dev/null 2>&1 && { ok "cursor-agent"; found="$found cursor"; }
+command -v agy          >/dev/null 2>&1 && { ok "agy";          found="$found antigravity"; }
 if [ -z "$found" ]; then
   err "no AI CLI found. install at least one:"
   say  "      claude  →  https://claude.ai/code"
   say  "      codex   →  npm i -g @openai/codex   (then: codex login)"
   say  "      cursor  →  curl https://cursor.com/install -fsS | bash"
+  say  "      antigravity  →  curl -fsSL https://antigravity.google/cli/install.sh | bash"
   exit 1
 fi
 DEFAULT_PROVIDER="$(printf '%s' "$found" | awk '{print $1}')"

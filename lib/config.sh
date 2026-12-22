@@ -17,7 +17,8 @@ goblin_default_config() {
   "providers": {
     "claude": { "model": "sonnet", "effort": "", "bin": "" },
     "codex":  { "model": "", "effort": "medium", "bin": "" },
-    "cursor": { "model": "", "bin": "" }
+    "cursor": { "model": "", "bin": "" },
+    "antigravity": { "model": "gemini-4-neon-xhigh", "bin": "" }
   },
   "providerFallback": [],
   "timeoutSecs": 900,
@@ -177,7 +178,7 @@ cfg_repo_set_provider() {
   case "$prov" in
     ""|default)
       cfg_set --arg s "$slug" '.repos |= map(if .slug == $s then del(.provider, .model) else . end)' ;;
-    claude|codex|cursor)
+    claude|codex|cursor|antigravity)
       # starts with a letter or digit: a model name is handed to the provider's CLI as
       # the value of --model, and must never be able to look like a flag itself
       if [ -n "$model" ]; then
