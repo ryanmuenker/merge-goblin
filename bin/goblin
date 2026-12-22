@@ -82,6 +82,8 @@ $GOBLIN_EMOJI $GOBLIN_NAME v$GOBLIN_VERSION — $GOBLIN_TAGLINE
           [--timeout SECS]             (stdin closed, hard timeout; never commits)
   goblin ci-wait <ref> [--head SHA]   wait for a PR's checks with a deadline, as JSON
           [--timeout SECS] [--ignore N] (exit 0 green, 1 red, 124 timeout)
+  goblin device-checks <ref>          what on a PR still needs a device, as JSON
+                                      (see the goblin-device-checks skill)
   goblin jobs [--json]                what has been asked for, newest first
   goblin run [--pr N] [--repo SLUG]   review now
           [--plan] [--force]       --plan = dry run (posts nothing)
@@ -125,6 +127,7 @@ case "$cmd" in
   round)    . "$LIB_DIR/engine.sh"; . "$LIB_DIR/review.sh"; . "$LIB_DIR/round.sh"; cmd_round "$@" ;;
   fix)      . "$LIB_DIR/providers.sh"; . "$LIB_DIR/fix.sh"; cmd_fix "$@" ;;
   ci-wait)  . "$LIB_DIR/review.sh"; . "$LIB_DIR/ciwait.sh"; cmd_ci_wait "$@" ;;
+  device-checks) . "$LIB_DIR/github.sh"; . "$LIB_DIR/review.sh"; . "$LIB_DIR/devicechecks.sh"; cmd_device_checks "$@" ;;
   migrate)  . "$LIB_DIR/migrate.sh";     cmd_migrate "$@" ;;
   inbox)    cmd_inbox "$@" ;;
   # `panel` is the menu bar app's settings channel — every write it makes goes

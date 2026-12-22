@@ -745,6 +745,7 @@ review_env() {
   export REVIEW_FAKE_LOG="$GOBLIN_HOME/gh.log" REVIEW_FAKE_POSTED="$GOBLIN_HOME/posted.json"
   unset REVIEW_FAKE_STATE REVIEW_FAKE_HEAD REVIEW_FAKE_PRIOR CLAUDE_FAKE_SLOW \
         REVIEW_FAKE_AUTHOR REVIEW_FAKE_FILES REVIEW_FAKE_COMMENTS REVIEW_FAKE_THREADS \
+        REVIEW_FAKE_ISSUE_COMMENTS \
         CLAUDE_FAKE_PROMPT_OUT CLAUDE_FAKE_ARGS_OUT CLAUDE_FAKE_FINDINGS GOBLIN_HEAD_WAIT_SECS
   : > "$REVIEW_FAKE_LOG"
   mkdir -p "$GOBLIN_HOME/repos"; git init -q "$GOBLIN_HOME/repos/acme_widgets"
@@ -2309,6 +2310,11 @@ t "round: findings are never capped"        test_round_never_caps_findings
 t "round: the round cap is enforced"        test_round_cap_is_enforced
 t "round: reviews only the expected head"   test_round_reviews_only_the_expected_head
 t "round: reports what it saw and cost"     test_round_reports_what_it_saw_and_what_it_cost
+
+. "$ROOT/tests/devicechecks_test.sh"
+t "device-checks: lists what still needs a device" test_device_checks_lists_what_still_needs_a_device
+t "device-checks: whose PR, which skill"    test_device_checks_says_whose_pr_and_which_skill
+t "device-checks: unreadable is not empty"  test_device_checks_an_unreadable_pr_is_not_no_checks
 
 . "$ROOT/tests/effort_test.sh"
 t "effort: reaches claude only when set"      test_effort_reaches_claude_only_when_set

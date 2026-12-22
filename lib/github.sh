@@ -146,9 +146,14 @@ gh_human_reviewers() {
 # and that call is only made when there is at least one finding of ours to ask about;
 # if it fails, replies alone decide.
 gh_prior_findings() {
-  local slug="$1" pr="$2" who all resolved='[]'
+  local all
+  all="$(gh_api_all "repos/$1/pulls/$2/comments?per_page=100")" || return 1
+  gh_prior_findings_in "$1" "$2" "$all"
+}
+
+gh_prior_findings_in() {
+  local slug="$1" pr="$2" all="$3" who resolved='[]'
   who="$(gh_marker_authors)"; [ -n "$who" ] || who='[]'
-  all="$(gh_api_all "repos/$slug/pulls/$pr/comments?per_page=100")" || return 1
   if printf '%s' "$all" | jq -e --arg a "<!-- $GOBLIN_MARKER_NS:finding " --arg b "<!-- $GOBLIN_MARKER_NS_LEGACY:finding " \
        'any(.[]; (.body // "") | (contains($a) or contains($b)))' >/dev/null 2>&1; then
     resolved="$(gh_resolved_thread_roots "$slug" "$pr")" || resolved='[]'

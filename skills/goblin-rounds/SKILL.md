@@ -70,6 +70,10 @@ fallbackProvider}`. If all three environment ids are empty, tell the user to set
    at most 6 bullets. In `merge` mode, once it says merged, remove your local worktree
    and branch for that PR. If there are uncommitted changes, stop and tell the
    user instead.
+8. **Device checks.** If the result lists device checks and
+   `goblin config get .rounds.deviceChecks.skill` is not empty on this machine, run them
+   with the goblin-device-checks skill and add its first line to what you relay. In
+   `merge` mode the PR is merged by then: run them on the merged commit and say so.
 
 ## B. Conduct the rounds (on the conductor box)
 
@@ -141,7 +145,8 @@ reason is always fine.
    - Real: fix it in the PR's intended case. Prefer the fix that deletes or narrows code.
    - Not real, or not worth it: **decline it** with a one-line reason in your notes.
    - Conventions: fix only when trivial. Nits: never in the loop; list them at the end.
-   - "Verify on a device" can't be done here. List it as a device check for the user.
+   - "Verify on a device" can't be done here. Write it down as a device check: what to
+     do in the app, what should be seen, and the `path:line` it is about.
 4. **Fix.** Pick the fixer, never the reviewer's family:
    - **GPT reviewed:** you fix (Claude).
    - **Cursor's own model reviewed:** Codex fixes:
@@ -222,7 +227,14 @@ reason is always fine.
    - rounds and reviewers (provider, model);
    - what was fixed, with commit links;
    - what was declined, and why;
-   - leftover nits and device checks.
+   - leftover nits;
+   - device checks, when there are any, under their own heading and exactly in this
+     shape, one line each, so `goblin device-checks` can read them:
+     ```
+     ### Device checks
+     <!-- goblin:device-checks {"v":1,"head":"<full sha the verdict covers>"} -->
+     - [ ] **<short name>** <what to do in the app>. Expect: <what should be seen>. (`path:line`)
+     ```
 
    This is the only thing the rounds post on GitHub.
 3. **Mode `merge`:** merge only if the verdict is CLEAN on the current head, CI is green,

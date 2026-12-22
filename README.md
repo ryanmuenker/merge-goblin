@@ -460,6 +460,13 @@ that `install.sh` links into their skills folders), and the PR goes to the serve
    declined and why, and leftover nits. Say "then merge" and it merges too (through the
    merge queue when the repo has one).
 5. `goblin cleanup` removes the worktrees and branches of merged or closed PRs.
+6. What only a running app can settle is written into that comment as device checks.
+   On a machine with a simulator, tell an agent "run the goblin device checks" (the
+   `goblin-device-checks` skill): `goblin device-checks <pr>` lists the PR's open
+   findings and those device checks as JSON, the agent runs each on the simulator with
+   the skill named in `rounds.deviceChecks.skill`, and reports confirmed, not
+   reproduced or not run, with a recording, a timing and logs for each. It never fixes
+   and, unless `rounds.deviceChecks.post` is on, never posts.
 
 `goblin round` on its own prints one JSON object (`clean`, `complete`, `head`,
 `reviewer`, `counts`, `findings`, `openThreads`, `tokens`, `tried`), exits 3 when no
@@ -480,6 +487,9 @@ provider, hangs, and leftover worktrees. Read-only, and no titles, prompts or co
 | `rounds.ciTimeoutSecs` | `1800` | `goblin ci-wait` gives up after this long |
 | `rounds.workDir` | `~/goblins/work` | where `goblin cleanup` looks for PR worktrees |
 | `rounds.conductorHosts` | `[]` | on a conductor box: hostnames (any case) that follow the skill's conductor section even without the `~/.goblin/server` marker |
+| `rounds.deviceChecks.skill` | empty | on a machine with a simulator: the agent skill that knows how to run this repo's app there. Empty means this machine runs no device checks |
+| `rounds.deviceChecks.post` | `false` | post the device checks' result as one PR comment |
+| `rounds.deviceChecks.outDir` | `~/goblins/device-checks` | where each PR's recordings, logs and report are kept |
 | `rounds.handoff` | empty | on the laptop: where the skill sends PRs. `preferEnvironmentId` is a fast box used whenever T3 Code lists it reachable, `environmentId` the main always-on box, `fallbackEnvironmentId` the box used when neither is reachable; `project` is the T3 Code project titled the same on both, and `provider`, `model`, `effort` and `fallbackProvider` are what the conductor runs on. `providerByOwner` (`{"<org>": "<provider>"}`) pins an org's PRs to its own account, with no fallback |
 
 The server is marked by an empty `~/.goblin/server` file; set `maxConcurrentJobs` to 1
