@@ -60,13 +60,16 @@ Read `path:line` at `head` for each check, then give it one of these:
 
 - **stale**: `outdated` is true or `reviewedHead` is not `head`, and the code it
   describes is gone or already does what the finding asks. Name the commit or line that
-  shows it. Don't run it.
+  shows it. Don't run it, and report it as "looks fixed, not device-checked". Only when
+  the user asked to verify the fixes too: run the ones a person could see, and expect
+  not-reproduced.
 - **not-device**: nothing a person could see or trigger in the running app would tell
   the finding right from wrong (a missing unit test, a server-side race, a type). Say
   why in one line. This is not a failure of the PR.
 - **needs-phone**: it needs what a simulator cannot give. The device skill lists what
   that is on this machine (often real movement, a dead network, the camera, frame rate).
-- **run**: everything else. Write the case down first:
+- **run**: everything else, first the findings that say themselves they need a device
+  ("pending device verification", "not run on a device"). Write the case down first:
   - the state to stage and the steps;
   - what will be on screen if the finding is right;
   - what will be on screen if it is wrong.
@@ -103,11 +106,16 @@ The app's element tree saying a control exists does not show it is visible.
 Then give the check its verdict:
 - **confirmed**: the problem happened as the finding says. Point at the frame.
 - **not-reproduced**: you ran the steps and saw the correct behaviour. Say how many
-  times you tried and point at the frame.
+  times you tried and point at the frame. When `reviewedHead` is not `head`, say that
+  the code changed since the review, so the fix held.
 - **blocked**: you could not reach the state. Say what stopped you.
 
 A simulator's timings compare one run with another. They are not a phone's, and the
 report says so.
+
+A state that lasts under two seconds cannot be read reliably: one look at the screen or
+the element tree takes about a second. Judge it from the recording's frames, or call it
+blocked. Before a tap by position, check that nothing covers the point.
 
 ## 6. Report
 
