@@ -484,7 +484,9 @@ that `install.sh` links into their skills folders), and the PR goes to the serve
    findings and those device checks as JSON, the agent runs each on the simulator with
    the skill named in `rounds.deviceChecks.skill`, and reports confirmed, not
    reproduced or not run, with a recording, a timing and logs for each. It never fixes
-   and, unless `rounds.deviceChecks.post` is on, never posts.
+   and, unless `rounds.deviceChecks.post` is on, never posts. Open findings of
+   [Sift](https://github.com/Wisammad/sift) on the PR are listed too (`reviewer: "sift"`),
+   first the ones whose reviewer said how to try them in the app (`device: true`).
 
 `goblin round` on its own prints one JSON object (`clean`, `complete`, `head`,
 `reviewer`, `counts`, `findings`, `openThreads`, `tokens`, `tried`), exits 3 when no

@@ -1,6 +1,6 @@
 ---
 name: goblin-device-checks
-description: Run a pull request's open Merge Goblin findings and device checks on a simulator or emulator, and report what happened with a recording, a timing and logs for each. Use when the user says "goblin device checks", "run the device checks", "check the goblin's findings on the simulator", "verify the findings on a device", names several PRs or "all my open PRs" for it, or when goblin rounds come back listing device checks and this machine is set up to run them.
+description: Run a pull request's open Merge Goblin or Sift findings and device checks on a simulator or emulator, and report what happened with a recording, a timing and logs for each. Use when the user says "goblin device checks", "run the device checks", "check the goblin's findings on the simulator", "check sift's findings on the simulator", "verify the findings on a device", names several PRs or "all my open PRs" for it, or when goblin rounds or a Sift review come back with findings to try in the app and this machine is set up to run them.
 ---
 
 # Goblin device checks
@@ -39,10 +39,15 @@ It prints one JSON object and posts nothing:
 - `mine`: the PR is the user's own. When false, its code would run on this machine with
   the user's accounts within reach: refuse it unless the user named that PR.
 - `checks`: each has `id`, `source`, `severity`, `title`, `body`, `path`, `line`,
-  `outdated`, `reviewedHead`, `url`.
-  - `source: "finding"` is a goblin finding still open on the PR (not resolved, not
-    declined, at `rounds.blockAt` or worse).
+  `outdated`, `reviewedHead`, `url`, `reviewer`, `device`.
+  - `source: "finding"` is a finding still open on the PR (not resolved, not
+    declined, at `rounds.blockAt` or worse). `reviewer` says whose: `goblin`, or
+    `sift` (its P0 counts as a blocker, P1 as a risk, P2 as a nit).
   - `source: "rounds"` is an unticked line of the rounds comment's device checks.
+  - `device: true`: the reviewer said a person can see it in the running app. On a
+    Sift finding the body ends with "Try it in the app" (the state and the steps) and
+    "What you would see" (the screen if the finding is right, then if it is wrong).
+    These come first in the list.
 - `skipped`: how many findings were left out as declined, already fixed or below
   `rounds.blockAt`.
 - `outDir`: where this PR's evidence and report go. `post`: whether to post the result.
@@ -68,8 +73,11 @@ Read `path:line` at `head` for each check, then give it one of these:
   why in one line. This is not a failure of the PR.
 - **needs-phone**: it needs what a simulator cannot give. The device skill lists what
   that is on this machine (often real movement, a dead network, the camera, frame rate).
-- **run**: everything else, first the findings that say themselves they need a device
-  ("pending device verification", "not run on a device"). Write the case down first:
+- **run**: everything else, first the ones with `device: true` and the findings that
+  say themselves they need a device ("pending device verification", "not run on a
+  device"). A Sift finding's "Try it in the app" text is a reviewer's guess from
+  reading the code: check its steps against the code at `head` before you use them.
+  Write the case down first:
   - the state to stage and the steps;
   - what will be on screen if the finding is right;
   - what will be on screen if it is wrong.
@@ -136,6 +144,7 @@ with the commit, the simulator, and the table without local file paths. `post` f
 (the default): post nothing.
 
 A confirmed check is work for the PR: the user fixes it, or runs goblin rounds again.
+Never answer or resolve a Sift finding yourself (`sift close`): that is the user's call.
 
 ## 7. Clean up
 

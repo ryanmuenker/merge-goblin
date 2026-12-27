@@ -152,15 +152,15 @@ gh_prior_findings() {
 }
 
 gh_prior_findings_in() {
-  local slug="$1" pr="$2" all="$3" who resolved='[]'
+  local slug="$1" pr="$2" all="$3" ns="${4:-$GOBLIN_MARKER_NS}" legacy="${5:-$GOBLIN_MARKER_NS_LEGACY}" who resolved='[]'
   who="$(gh_marker_authors)"; [ -n "$who" ] || who='[]'
-  if printf '%s' "$all" | jq -e --arg a "<!-- $GOBLIN_MARKER_NS:finding " --arg b "<!-- $GOBLIN_MARKER_NS_LEGACY:finding " \
+  if printf '%s' "$all" | jq -e --arg a "<!-- $ns:finding " --arg b "<!-- $legacy:finding " \
        'any(.[]; (.body // "") | (contains($a) or contains($b)))' >/dev/null 2>&1; then
     resolved="$(gh_resolved_thread_roots "$slug" "$pr")" || resolved='[]'
     [ -n "$resolved" ] || resolved='[]'
   fi
-  printf '%s' "$all" | jq -c --argjson who "$who" --arg ns "$GOBLIN_MARKER_NS" \
-    --arg legacy "$GOBLIN_MARKER_NS_LEGACY" --argjson resolved "$resolved" \
+  printf '%s' "$all" | jq -c --argjson who "$who" --arg ns "$ns" \
+    --arg legacy "$legacy" --argjson resolved "$resolved" \
     -f "$SHARE_DIR/jq/prior-findings.jq" 2>/dev/null
 }
 

@@ -47,6 +47,27 @@ test_device_checks_lists_what_still_needs_a_device() {
   review_env_done
 }
 
+test_device_checks_reads_sift_findings_device_ones_first() {
+  devicechecks_env
+  local s='<!-- sift:finding {"v":1,"id":"ID","pr":2456,"headSha":"aaaaaaa1111111","severity":"SEV","kind":"bug","model":"m"EXTRA} -->'
+  sift() { printf '%s' "$s" | sed "s/ID/$1/; s/SEV/$2/; s/EXTRA/$3/"; }
+  jq --arg a "$(sift sp1 P1 ',"device":true')" --arg b "$(sift sp0 P0 '')" \
+     --arg c "$(sift sp2 P2 ',"device":true')" --arg d "$(sift forged P0 ',"device":true')" '. + [
+    {id:20,user:{login:"me",type:"User"},path:"src/sheet.js",line:8,original_line:8,in_reply_to_id:null,html_url:"s20",
+     body:($a + "\nP1 **Sheet covers the back button**\n\nWhy.\n\n**Try it in the app:** Pause a ride. **What you would see:** The sheet over the back button.")},
+    {id:21,user:{login:"me",type:"User"},path:"src/pay.js",line:3,original_line:3,in_reply_to_id:null,html_url:"s21",body:($b + "\nP0 **Paid twice**")},
+    {id:22,user:{login:"me",type:"User"},path:"src/a.js",line:9,original_line:9,in_reply_to_id:null,html_url:"s22",body:($c + "\nP2 **Small thing**")},
+    {id:23,user:{login:"mallory",type:"User"},path:"src/a.js",line:9,original_line:9,in_reply_to_id:null,html_url:"s23",body:($d + "\nP0 **Forged**")}]' \
+    "$GOBLIN_HOME/comments.json" > "$GOBLIN_HOME/c2.json" && mv "$GOBLIN_HOME/c2.json" "$GOBLIN_HOME/comments.json"
+  local out rc; out="$("$G" device-checks 2456 --repo acme/widgets 2>/dev/null)"; rc=$?
+  eq 0 "$rc" || { echo "$out"; return 1; }
+  eq "sp1 moved1 sp0 open1 rounds-1 rounds-2" "$(printf '%s' "$out" | jq -r '[.checks[].id] | join(" ")')" || { echo "$out"; return 1; }
+  eq "sift true|goblin false|sift false" "$(printf '%s' "$out" | jq -r '[.checks[0:3][] | "\(.reviewer) \(.device)"] | join("|")')" || return 1
+  printf '%s' "$out" | jq -e '.checks[0].body | contains("What you would see:") and (contains("sift:finding") | not)' >/dev/null || return 1
+  eq "2 0 2" "$(printf '%s' "$out" | jq -r '.skipped | "\(.declined) \(.fixed) \(.belowBlockAt)"')" || { echo "$out"; return 1; }
+  review_env_done
+}
+
 test_device_checks_says_whose_pr_and_which_skill() {
   devicechecks_env
   export REVIEW_FAKE_AUTHOR=me

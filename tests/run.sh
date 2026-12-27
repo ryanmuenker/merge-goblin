@@ -2319,6 +2319,7 @@ t "antigravity: signed out is not ready"    test_antigravity_signed_out_is_not_r
 
 . "$ROOT/tests/devicechecks_test.sh"
 t "device-checks: lists what still needs a device" test_device_checks_lists_what_still_needs_a_device
+t "device-checks: Sift findings, device ones first" test_device_checks_reads_sift_findings_device_ones_first
 t "device-checks: whose PR, which skill"    test_device_checks_says_whose_pr_and_which_skill
 t "device-checks: unreadable is not empty"  test_device_checks_an_unreadable_pr_is_not_no_checks
 

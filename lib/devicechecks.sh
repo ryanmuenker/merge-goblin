@@ -28,8 +28,9 @@ cmd_device_checks() {
      || ! jq -e '.head' "$tmp/meta.json" >/dev/null 2>&1; then
     devicechecks_fail github "GitHub did not return $slug#$pr"; rc=2
   elif ! gh_api_all "repos/$slug/pulls/$pr/comments?per_page=100" > "$tmp/comments.json" \
-       || ! gh_prior_findings_in "$slug" "$pr" "$(cat "$tmp/comments.json")" > "$tmp/findings.json" \
-       || ! jq -e 'type == "array"' "$tmp/findings.json" >/dev/null 2>&1 \
+       || ! gh_prior_findings_in "$slug" "$pr" "$(cat "$tmp/comments.json")" > "$tmp/own.json" \
+       || ! gh_prior_findings_in "$slug" "$pr" "$(cat "$tmp/comments.json")" sift sift > "$tmp/sift.json" \
+       || ! jq -e -s '.[0] + (.[1] | map(. + {reviewer: "sift"}))' "$tmp/own.json" "$tmp/sift.json" > "$tmp/findings.json" 2>/dev/null \
        || ! gh_api_all "repos/$slug/issues/$pr/comments?per_page=100" > "$tmp/issue.json"; then
     devicechecks_fail github "GitHub did not return the comments of $slug#$pr"; rc=2
   else
